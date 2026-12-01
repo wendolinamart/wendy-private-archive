@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#25191D">
+    <meta name="description" content="WENDY Private Archive">
+    <title>WENDY | Private Archive</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="./manifest.json">
+
+</head>
+
+<body>
+
+    <!-- ACCESO PRIVADO -->
+    <section id="authScreen" class="auth-screen">
+
+        <div class="auth-container">
+
+            <div class="auth-brand">W E N D Y</div>
+            <div class="auth-subtitle">PRIVATE ARCHIVE</div>
+
+            <div class="auth-divider"></div>
+
+            <h1 id="authTitle">Crear PIN</h1>
+
+            <p id="authMessage">
+                Establece tu código privado de seis dígitos.
+            </p>
+
+            <form id="pinForm">
+
+                <input
+                    type="password"
+                    id="pinInput"
+                    inputmode="numeric"
+                    pattern="[0-9]{6}"
+                    maxlength="6"
+                    autocomplete="off"
+                    placeholder="· · · · · ·"
+                    aria-label="PIN de seis dígitos"
+                    required
+                >
+
+                <button type="submit" id="pinButton">
+                    CONTINUAR
+                </button>
+
+            </form>
+
+            <p id="authError" class="auth-error"></p>
+
+            <div class="auth-footer">
+                WENDY · PRIVATE COLLECTION
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- APLICACIÓN PRINCIPAL -->
+    <div id="appScreen" hidden>
+
+        <header class="header">
+
+            <div class="brand">W E N D Y</div>
+
+            <div class="subtitle">PRIVATE ARCHIVE</div>
+
+            <button
+                id="lockButton"
+                class="lock-button"
+                type="button"
+                title="Bloquear WENDY"
+            >
+                BLOQUEAR
+            </button>
+
+        </header>
+
+
+        <main class="container">
+
+            <!-- ESTADÍSTICAS -->
+            <section class="statistics">
+
+                <div class="stat">
+                    <span id="totalRecords">0</span>
+                    <small>REGISTROS</small>
+                </div>
+
+                <div class="stat">
+                    <span>09</span>
+                    <small>COLECCIONES</small>
+                </div>
+
+            </section>
+
+
+            <!-- COLECCIONES -->
+            <section class="collection-section">
+
+                <h2>01 — COLLECTIONS</h2>
+
+                <section
+                    id="collections"
+                    class="collections"
+                ></section>
+
+            </section>
+
+
+            <!-- ÁREA DE REGISTROS -->
+            <section id="workspace"></section>
+
+
+            <!-- CONFIGURACIÓN -->
+            <footer class="app-footer">
+
+                <button id="settingsButton" type="button">
+                    CONFIGURACIÓN
+                </button>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <script src="app.js"></script>
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js")
+        .catch(error => console.error("Error al registrar WENDY:", error));
+    });
+  }
+</script>
+</body>
+</html>

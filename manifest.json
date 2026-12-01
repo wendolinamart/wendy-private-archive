@@ -1,0 +1,13 @@
+
+{
+  "name": "WENDY — Private Archive",
+  "short_name": "WENDY",
+  "description": "WENDY Private Archive",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#25191D",
+  "theme_color": "#25191D",
+  "orientation": "portrait",
+  "icons": []
+}
